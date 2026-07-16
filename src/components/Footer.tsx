@@ -36,7 +36,7 @@ const socials = [
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/dalin-alkuwatli-5bbb2526a",
     icon: LinkedinIcon,
     id: "footer-linkedin",
   },
@@ -78,6 +78,11 @@ export function Footer() {
               Dalin<span className="text-[#2563EB]">.</span>
             </span>
           </a>
+
+          {/* Job Availability & Target Locations */}
+          <p className="text-xs font-medium text-blue-600 dark:text-blue-400 tracking-wide">
+            Available for Front-End opportunities • Remote • Hybrid • On-site (Istanbul)
+          </p>
 
           {/* Nav Links */}
           <nav aria-label="Footer navigation">

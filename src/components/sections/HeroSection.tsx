@@ -28,7 +28,7 @@ const socialLinks = [
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com",
+    href: "https://www.linkedin.com/in/dalin-alkuwatli-5bbb2526a",
     icon: LinkedinIcon,
     id: "hero-linkedin",
   },
@@ -134,17 +134,38 @@ export function HeroSection() {
             </h2>
           </motion.div>
 
-          {/* Subtitle */}
           <motion.p
             variants={itemVariants}
-            className="max-w-2xl mx-auto text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-10"
+            className="max-w-2xl mx-auto text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-6"
           >
-            Building modern, responsive, and high-performance web applications
-            using{" "}
+            Front-End Developer specializing in{" "}
             <span className="text-gray-900 dark:text-white font-medium">React.js</span>,{" "}
-            <span className="text-gray-900 dark:text-white font-medium">Next.js</span>, and{" "}
-            <span className="text-gray-900 dark:text-white font-medium">TypeScript</span>.
+            <span className="text-gray-900 dark:text-white font-medium">Next.js</span> and{" "}
+            <span className="text-gray-900 dark:text-white font-medium">TypeScript</span>. I build fast, scalable and user-focused web applications.
           </motion.p>
+
+          {/* Lighthouse Badges */}
+          <motion.div
+            variants={itemVariants}
+            className="mb-10 inline-flex items-center gap-3.5 px-4.5 py-2 rounded-2xl bg-white/40 dark:bg-white/3 border border-gray-100 dark:border-white/8 backdrop-blur-md"
+          >
+            <div className="flex items-center gap-1.5 border-r border-gray-200 dark:border-white/10 pr-3">
+              <span className="text-[10px] font-bold text-gray-400 dark:text-gray-500 uppercase tracking-widest">Lighthouse</span>
+            </div>
+            {[
+              { label: "Perf", score: 98 },
+              { label: "Access", score: 100 },
+              { label: "Best Prac", score: 100 },
+              { label: "SEO", score: 100 },
+            ].map((metric) => (
+              <div key={metric.label} className="flex items-center gap-1.5">
+                <div className="w-5 h-5 rounded-full bg-green-500/10 dark:bg-green-500/20 flex items-center justify-center border border-green-500/30">
+                  <span className="text-[9px] font-bold text-green-600 dark:text-green-400">{metric.score}</span>
+                </div>
+                <span className="text-[9px] font-semibold text-gray-600 dark:text-gray-400">{metric.label}</span>
+              </div>
+            ))}
+          </motion.div>
 
           {/* CTA Buttons */}
           <motion.div

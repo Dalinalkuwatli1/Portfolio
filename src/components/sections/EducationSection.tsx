@@ -1,21 +1,20 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { GraduationCap, Award, BookOpen } from "lucide-react";
 import { Section, FadeIn, StaggerContainer, staggerItem } from "@/components/animations";
-import { motion } from "framer-motion";
 
 const education = [
   {
     id: "edu-university",
     institution: "Istanbul Gelisim University",
-    degree: "Software Engineering",
-    period: "2021 – Present",
+    degree: "Bachelor of Software Engineering",
+    period: "2021 – 2025",
     description:
-      "Studying Software Engineering with a focus on web technologies, algorithms, data structures, and software development methodologies.",
+      "Studied Software Engineering with a focus on web technologies, algorithms, data structures, and software development methodologies.",
     icon: GraduationCap,
     color: "#2563EB",
     bgColor: "bg-blue-50 dark:bg-blue-950/40",
-    borderColor: "border-blue-200/60 dark:border-blue-800/40",
   },
 ];
 
@@ -48,10 +47,7 @@ const certificates = [
 
 export function EducationSection() {
   return (
-    <Section
-      id="education"
-      className="py-24 sm:py-32 relative"
-    >
+    <Section id="education" className="py-24 sm:py-32 relative">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <FadeIn className="mb-16">
           <span className="inline-block text-xs font-semibold tracking-widest text-[#2563EB] uppercase mb-4">
@@ -63,7 +59,7 @@ export function EducationSection() {
         </FadeIn>
 
         <div className="grid lg:grid-cols-5 gap-8">
-          {/* Education - wider */}
+          {/* Education */}
           <div className="lg:col-span-3">
             <FadeIn delay={0.05}>
               <h3 className="text-xs font-semibold tracking-widest text-gray-400 dark:text-gray-600 uppercase mb-5">
@@ -121,18 +117,14 @@ export function EducationSection() {
                   id={cert.id}
                   variants={staggerItem}
                   whileHover={{ scale: 1.03, x: 4 }}
-                  className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-white/3 border border-gray-100 dark:border-white/8 hover:border-gray-200 dark:hover:border-white/12 hover:shadow-md transition-all duration-300 group cursor-default"
+                  className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-white/3 border border-gray-100 dark:border-white/8 hover:border-gray-200 dark:hover:border-white/12 hover:shadow-md transition-all duration-300 cursor-default"
                 >
                   <div className={`w-10 h-10 rounded-xl ${cert.bgColor} flex items-center justify-center shrink-0`}>
                     <cert.icon className="w-5 h-5" style={{ color: cert.color }} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">
-                      {cert.title}
-                    </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-500 truncate">
-                      {cert.issuer}
-                    </p>
+                    <p className="text-sm font-semibold text-gray-900 dark:text-white truncate">{cert.title}</p>
+                    <p className="text-xs text-gray-500 dark:text-gray-500 truncate">{cert.issuer}</p>
                   </div>
                   <div
                     className="ml-auto w-1.5 h-8 rounded-full shrink-0"

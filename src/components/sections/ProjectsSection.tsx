@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, ArrowRight } from "lucide-react";
+import { ExternalLink, ArrowRight, X, Layers, AlertCircle, CheckCircle2, Cpu } from "lucide-react";
+import { Section, FadeIn, StaggerContainer, staggerItem } from "@/components/animations";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -11,7 +12,6 @@ function GithubIcon({ className }: { className?: string }) {
     </svg>
   );
 }
-import { Section, FadeIn, StaggerContainer, staggerItem } from "@/components/animations";
 
 const projects = [
   {
@@ -19,6 +19,7 @@ const projects = [
     title: "DreamHomes",
     category: "Real Estate",
     subtitle: "Real Estate Platform",
+    image: "/images/project_dreamhomes.png",
     description:
       "Modern real estate platform with authentication, favorites, filtering, responsive UI and REST API integration. Built for a seamless property discovery experience.",
     techs: ["React.js", "Next.js", "Tailwind CSS", "JavaScript"],
@@ -28,12 +29,19 @@ const projects = [
     gradient: "from-blue-500/20 to-cyan-500/10",
     accentColor: "#2563EB",
     tag: "Full-Stack",
+    caseStudy: {
+      overview: "DreamHomes is a high-performance real estate discovery application that simplifies search, filtering, and saving homes. Designed to offer a premium, glassmorphic layout optimized for fast content loads.",
+      problem: "Traditional real estate platforms suffer from slow dynamic content switching, confusing filters, and laggy interactive state transitions, creating friction for users searching for properties.",
+      solution: "Implemented client-side caching, optimized Next.js route prefetching, and engineered state-synchronized dynamic filter controls for zero-latency content filtering.",
+      challenges: "Handling real-time synchronization between regional search queries, filters, and user favorite lists without causing unnecessary component re-renders.",
+    }
   },
   {
     id: "project-car-rental",
     title: "Car Rental Platform",
     category: "E-commerce",
     subtitle: "Vehicle Booking App",
+    image: "/images/project_car_rental.png",
     description:
       "Responsive car rental website with dynamic listings, search functionality, and a premium user interface designed for maximum conversion.",
     techs: ["Next.js", "Tailwind CSS", "JavaScript"],
@@ -43,12 +51,19 @@ const projects = [
     gradient: "from-violet-500/20 to-purple-500/10",
     accentColor: "#7c3aed",
     tag: "Frontend",
+    caseStudy: {
+      overview: "A sleek car renting portal featuring high-quality automotive graphics, detailed category filters, dynamic pricing calculators, and responsive layout structures.",
+      problem: "Automotive rental apps often overload users with tabular details, lacking visual cues or a clear hierarchy to guide them towards bookings.",
+      solution: "Crafted a visually immersive service grid, built an intuitive inline booking calculator, and streamlined the layout to drive conversions.",
+      challenges: "Developing fluid animations for image carousels and pricing switchers that maintain 60 FPS on lower-end mobile devices.",
+    }
   },
   {
     id: "project-lux-dental",
     title: "Lux Dental",
     category: "Healthcare",
     subtitle: "Dental Clinic Website",
+    image: "/images/project_lux_dental.png",
     description:
       "Professional dental clinic website focused on responsive layouts, modern UI, and exceptional user experience for healthcare digital presence.",
     techs: ["Next.js", "TypeScript", "Tailwind CSS"],
@@ -58,16 +73,45 @@ const projects = [
     gradient: "from-emerald-500/20 to-teal-500/10",
     accentColor: "#059669",
     tag: "TypeScript",
+    caseStudy: {
+      overview: "A clean, trustworthy digital platform for a premium dental clinic. Includes online booking requests, doctor directories, and interactive treatment overviews.",
+      problem: "Healthcare sites are often cluttered, hard to navigate on mobile, and fail to establish trust with prospective patients.",
+      solution: "Applied a clean minimalist grid with calming brand colors, responsive booking forms, and simple, interactive FAQ modules.",
+      challenges: "Ensuring high accessibility compliance (WCAG AA standards) across light backgrounds and forms.",
+    }
+  },
+  {
+    id: "project-dashboard",
+    title: "Analytics Dashboard",
+    category: "Dashboard",
+    subtitle: "Admin Panel & Analytics",
+    image: "/images/project_dashboard.png",
+    description:
+      "Full-featured admin dashboard with data visualization, user management, dynamic charts, and a responsive dark-mode interface built for real-world SaaS use cases.",
+    techs: ["React.js", "TypeScript", "Tailwind CSS", "REST APIs"],
+    liveUrl: "https://github.com/Dalinalkuwatli1",
+    githubUrl: "https://github.com/Dalinalkuwatli1",
+    featured: false,
+    gradient: "from-orange-500/20 to-rose-500/10",
+    accentColor: "#f97316",
+    tag: "Dashboard",
+    caseStudy: {
+      overview: "A premium admin control center supporting charts, mock transaction lists, real-time widgets, and granular user roles management.",
+      problem: "Complex dashboards quickly turn unreadable, slow down when rendering hundreds of active data nodes, and break on tablet screens.",
+      solution: "Built a responsive grid, optimized heavy chart computations using React.memo/useMemo, and implemented standard mobile Drawer navigations.",
+      challenges: "Integrating canvas-based charting libraries with the Tailwind color variables in a light/dark system switch.",
+    }
   },
 ];
 
-const filterOptions = ["All", "Real Estate", "E-commerce", "Healthcare"];
+const filterOptions = ["All", "Real Estate", "E-commerce", "Healthcare", "Dashboard"];
 
 interface ProjectCardProps {
   project: (typeof projects)[0];
+  onOpenCaseStudy: (project: (typeof projects)[0]) => void;
 }
 
-function ProjectCard({ project }: ProjectCardProps) {
+function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
   return (
     <motion.article
       variants={staggerItem}
@@ -76,39 +120,42 @@ function ProjectCard({ project }: ProjectCardProps) {
       transition={{ duration: 0.25 }}
       className="group relative flex flex-col rounded-2xl bg-white dark:bg-white/3 border border-gray-100 dark:border-white/8 overflow-hidden hover:border-gray-200 dark:hover:border-white/12 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/20 transition-all duration-300"
     >
-      {/* Top gradient bar */}
-      <div
-        className={`h-1 w-full bg-gradient-to-r ${project.gradient} opacity-70`}
-        style={{ background: `linear-gradient(90deg, ${project.accentColor}, transparent)` }}
-      />
+      {/* Project Image Header */}
+      <div className="relative aspect-video overflow-hidden border-b border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-[#121212]">
+        <img
+          src={project.image}
+          alt={`${project.title} Preview`}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+          <button
+            onClick={() => onOpenCaseStudy(project)}
+            className="px-4 py-2 bg-white text-gray-900 text-xs font-semibold rounded-lg shadow-md hover:bg-gray-100 transition-all"
+          >
+            Read Case Study
+          </button>
+        </div>
+      </div>
 
-      {/* Card header */}
-      <div className={`relative p-6 pb-0 bg-gradient-to-br ${project.gradient}`}>
-        <div className="flex items-start justify-between mb-4">
-          <div>
-            <span
-              className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full mb-2"
-              style={{
-                background: `${project.accentColor}18`,
-                color: project.accentColor,
-              }}
-            >
-              {project.tag}
-            </span>
-            <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-              {project.title}
-            </h3>
-            <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-              {project.subtitle}
-            </p>
-          </div>
+      {/* Card body */}
+      <div className="flex flex-col flex-1 p-6">
+        <div className="flex items-center justify-between mb-3">
+          <span
+            className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full"
+            style={{
+              background: `${project.accentColor}18`,
+              color: project.accentColor,
+            }}
+          >
+            {project.tag}
+          </span>
           <div className="flex items-center gap-2 shrink-0">
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`GitHub repository for ${project.title}`}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-900 dark:hover:text-white bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-all duration-200"
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-950 dark:hover:text-white bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200"
             >
               <GithubIcon className="w-3.5 h-3.5" />
             </a>
@@ -117,26 +164,28 @@ function ProjectCard({ project }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Live demo for ${project.title}`}
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-900 dark:hover:text-white bg-white/60 dark:bg-white/5 hover:bg-white dark:hover:bg-white/10 transition-all duration-200"
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-950 dark:hover:text-white bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200"
             >
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
-      </div>
 
-      {/* Card body */}
-      <div className="flex flex-col flex-1 p-6">
+        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
+          {project.title}
+        </h3>
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">{project.subtitle}</p>
+
         <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-5 flex-1">
           {project.description}
         </p>
 
-        {/* Tech stack */}
-        <div className="flex flex-wrap gap-2 mb-5">
+        {/* Tech stack tags */}
+        <div className="flex flex-wrap gap-1.5 mb-5">
           {project.techs.map((tech) => (
             <span
               key={tech}
-              className="px-2.5 py-1 text-xs font-medium rounded-md bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/8"
+              className="px-2 py-0.5 text-[10px] font-medium rounded bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/8"
             >
               {tech}
             </span>
@@ -144,17 +193,14 @@ function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         {/* CTA */}
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          id={`${project.id}-live`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group/link"
+        <button
+          onClick={() => onOpenCaseStudy(project)}
+          className="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group/link text-left"
           style={{ color: project.accentColor }}
         >
-          View Live Demo
+          View Case Study
           <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform duration-200" />
-        </a>
+        </button>
       </div>
     </motion.article>
   );
@@ -162,6 +208,7 @@ function ProjectCard({ project }: ProjectCardProps) {
 
 export function ProjectsSection() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [selectedProject, setSelectedProject] = useState<(typeof projects)[0] | null>(null);
 
   const filtered =
     activeFilter === "All"
@@ -169,10 +216,7 @@ export function ProjectsSection() {
       : projects.filter((p) => p.category === activeFilter);
 
   return (
-    <Section
-      id="projects"
-      className="py-24 sm:py-32 relative"
-    >
+    <Section id="projects" className="py-24 sm:py-32 relative">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <FadeIn className="text-center mb-12">
           <span className="inline-block text-xs font-semibold tracking-widest text-[#2563EB] uppercase mb-4">
@@ -224,11 +268,15 @@ export function ProjectsSection() {
         <AnimatePresence mode="wait">
           <StaggerContainer
             key={activeFilter}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-            staggerDelay={0.1}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            staggerDelay={0.08}
           >
             {filtered.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard
+                key={project.id}
+                project={project}
+                onOpenCaseStudy={(p) => setSelectedProject(p)}
+              />
             ))}
           </StaggerContainer>
         </AnimatePresence>
@@ -248,6 +296,147 @@ export function ProjectsSection() {
           </a>
         </FadeIn>
       </div>
+
+      {/* Case Study Detailed Modal */}
+      <AnimatePresence>
+        {selectedProject && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10"
+            role="dialog"
+            aria-modal="true"
+          >
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="absolute inset-0 bg-black/60 backdrop-blur-md"
+            />
+
+            {/* Modal Box */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-[#0c0c0c] border border-gray-100 dark:border-white/10 shadow-2xl z-10 flex flex-col"
+            >
+              {/* Header with image */}
+              <div className="relative aspect-[21/9] w-full overflow-hidden bg-gray-100 dark:bg-zinc-900 border-b border-gray-100 dark:border-white/6">
+                <img
+                  src={selectedProject.image}
+                  alt={selectedProject.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+                
+                {/* Close button */}
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="absolute top-4 right-4 p-2 rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors"
+                  aria-label="Close Case Study"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+
+                <div className="absolute bottom-6 left-6 right-6 text-white">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-2 inline-block">
+                    {selectedProject.tag}
+                  </span>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold">{selectedProject.title}</h3>
+                  <p className="text-xs sm:text-sm text-gray-300 mt-1">{selectedProject.subtitle}</p>
+                </div>
+              </div>
+
+              {/* Case study contents */}
+              <div className="p-6 sm:p-8 space-y-6">
+                {/* Overview */}
+                <div className="space-y-2">
+                  <h4 className="text-xs font-bold text-gray-400 dark:text-gray-600 uppercase tracking-wider flex items-center gap-1.5">
+                    <Layers className="w-3.5 h-3.5" />
+                    Overview & Scope
+                  </h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {selectedProject.caseStudy.overview}
+                  </p>
+                </div>
+
+                {/* Problem & Solution */}
+                <div className="grid sm:grid-cols-2 gap-6">
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-bold text-red-500 uppercase tracking-wider flex items-center gap-1.5">
+                      <AlertCircle className="w-3.5 h-3.5" />
+                      The Problem
+                    </h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                      {selectedProject.caseStudy.problem}
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="text-xs font-bold text-green-500 uppercase tracking-wider flex items-center gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      The Solution
+                    </h4>
+                    <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                      {selectedProject.caseStudy.solution}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Engineering Challenges */}
+                <div className="space-y-2">
+                  <h4 className="text-xs font-bold text-blue-500 uppercase tracking-wider flex items-center gap-1.5">
+                    <Cpu className="w-3.5 h-3.5" />
+                    Engineering Challenges
+                  </h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+                    {selectedProject.caseStudy.challenges}
+                  </p>
+                </div>
+
+                {/* Tech Stack used */}
+                <div className="space-y-2">
+                  <h4 className="text-xs font-bold text-gray-400 dark:text-gray-600 uppercase tracking-wider">
+                    Technologies Employed
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {selectedProject.techs.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-3 py-1 text-xs font-medium rounded-lg bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/8"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                {/* CTAs */}
+                <div className="flex items-center gap-3 pt-6 border-t border-gray-100 dark:border-white/6">
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#2563EB] text-white text-xs font-semibold rounded-xl hover:bg-[#1d4ed8] transition-all shadow-md shadow-blue-500/20"
+                  >
+                    <ExternalLink className="w-4 h-4" />
+                    Live Demo
+                  </a>
+                  <a
+                    href={selectedProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 text-xs font-semibold rounded-xl hover:bg-gray-200 dark:hover:bg-white/10 transition-all border border-gray-200 dark:border-white/8"
+                  >
+                    <GithubIcon className="w-4 h-4" />
+                    Source Code
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </Section>
   );
 }
