@@ -2,7 +2,6 @@
 
 <img width="2559" height="1229" alt="Screenshot 2026-08-07 142554" src="https://github.com/user-attachments/assets/be00f6dd-2709-4d68-9f19-79324f666ea0" />
 
-
 A modern, responsive portfolio website showcasing my skills, projects, and experience as a Frontend Developer. Built with the latest web technologies and designed with a clean, user-friendly interface.
 
 
