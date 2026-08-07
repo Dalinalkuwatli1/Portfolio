@@ -126,9 +126,7 @@ export function Footer() {
               © {year} Dalin Alkuwatli. All rights reserved.
             </p>
             <p className="text-xs text-gray-400 dark:text-gray-600 flex items-center gap-1">
-              Built with
-              <Heart className="w-3 h-3 text-red-400 fill-red-400 mx-0.5" aria-hidden="true" />
-              using Next.js &amp; Tailwind CSS
+              Built with Next.js, React, TypeScript &amp; Tailwind CSS.
             </p>
             <p className="text-xs text-gray-400 dark:text-gray-600">
               Istanbul, Turkey

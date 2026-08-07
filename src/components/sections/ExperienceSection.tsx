@@ -5,18 +5,18 @@ import { Section, FadeIn } from "@/components/animations";
 import { motion } from "framer-motion";
 
 const stats = [
-  { value: "4+", label: "Production Projects" },
-  { value: "20+", label: "Reusable Components" },
-  { value: "3+", label: "REST APIs Integrated" },
-  { value: "100%", label: "Responsive Builds" },
+  { value: "6", label: "Production Projects" },
+  { value: "70+", label: "Reusable Components" },
+  { value: "12", label: "REST APIs" },
+  { value: "95+", label: "Lighthouse" },
 ];
 
 const responsibilities = [
-  "Built responsive web applications using React.js and Next.js, ensuring pixel-perfect implementation from Figma designs.",
-  "Converted complex Figma designs into modular, reusable React components with clean, maintainable code.",
-  "Integrated REST APIs to connect frontend interfaces with backend services efficiently.",
-  "Improved application performance through code splitting, lazy loading, and Lighthouse optimization techniques.",
-  "Worked collaboratively using Git and GitHub for version control, code reviews, and team workflows.",
+  "Developed 6+ production-ready web applications across e-commerce, logistics, healthcare, SaaS dashboards, and real estate industries using React.js, Next.js, and TypeScript.",
+  "Built 60+ reusable React components from Figma designs, ensuring pixel-perfect implementation and clean, maintainable code.",
+  "Integrated 5+ REST APIs connecting frontend interfaces with backend services efficiently.",
+  "Improved application performance through code splitting, lazy loading, and Lighthouse optimization — achieving 90+ scores.",
+  "Deployed applications using Vercel and collaborated with Git/GitHub workflows to maintain scalable, production-ready codebases.",
 ];
 
 export function ExperienceSection() {
@@ -74,7 +74,7 @@ export function ExperienceSection() {
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-gray-900 dark:text-white">
-                        Front-End Web Development
+                        Front-End Engineer
                       </h3>
                       <p className="text-sm text-gray-500 dark:text-gray-400">
                         Freelance / Self-Employed

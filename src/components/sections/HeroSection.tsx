@@ -130,7 +130,7 @@ export function HeroSection() {
           {/* Title */}
           <motion.div variants={itemVariants} className="mb-5">
             <h2 className="text-xl sm:text-2xl md:text-3xl font-medium text-gray-500 dark:text-gray-400 tracking-wide">
-              Front-End Developer
+              Front-End Engineer
             </h2>
           </motion.div>
 
@@ -138,10 +138,14 @@ export function HeroSection() {
             variants={itemVariants}
             className="max-w-2xl mx-auto text-base sm:text-lg text-gray-500 dark:text-gray-400 leading-relaxed mb-6"
           >
-            Front-End Developer specializing in{" "}
-            <span className="text-gray-900 dark:text-white font-medium">React.js</span>,{" "}
-            <span className="text-gray-900 dark:text-white font-medium">Next.js</span> and{" "}
-            <span className="text-gray-900 dark:text-white font-medium">TypeScript</span>. I build fast, scalable and user-focused web applications.
+            Front-End Engineer building{" "}
+            <span className="text-gray-900 dark:text-white font-medium">scalable, performant</span>{" "}
+            web applications with{" "}
+            <span className="text-gray-900 dark:text-white font-medium">React</span>,{" "}
+            <span className="text-gray-900 dark:text-white font-medium">Next.js</span>{" "}
+            &amp;{" "}
+            <span className="text-gray-900 dark:text-white font-medium">TypeScript</span>{" "}
+            — focused on modern UI, exceptional UX, and production-ready architecture.
           </motion.p>
 
           {/* Lighthouse Badges */}

@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Layers, Zap, Users } from "lucide-react";
+import { Zap, Smartphone, Accessibility, Blocks } from "lucide-react";
 import { Section, FadeIn } from "@/components/animations";
 
 const highlights = [
-  { icon: Code2, label: "Clean Code", desc: "Semantic & maintainable" },
-  { icon: Zap, label: "Performance", desc: "Optimized for speed" },
-  { icon: Layers, label: "Modern Stack", desc: "React, Next.js, TypeScript" },
-  { icon: Users, label: "Accessible", desc: "WCAG compliant UX" },
+  { icon: Zap, label: "Performance Optimization", desc: "Optimized for speed" },
+  { icon: Smartphone, label: "Responsive Development", desc: "Mobile-first approach" },
+  { icon: Accessibility, label: "Accessibility (WCAG)", desc: "Inclusive web experiences" },
+  { icon: Blocks, label: "Reusable Component Architecture", desc: "Modular React components" },
 ];
 
 export function AboutSection() {
@@ -28,8 +28,9 @@ export function AboutSection() {
               </h2>
               <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-base">
                 Front-End Developer specializing in{" "}
-                <strong className="text-gray-900 dark:text-white font-semibold">React.js</strong> and{" "}
-                <strong className="text-gray-900 dark:text-white font-semibold">Next.js</strong> with a passion for building fast, responsive, and accessible web applications. I enjoy transforming Figma designs into reusable components and delivering clean user experiences.
+                <strong className="text-gray-900 dark:text-white font-semibold">React.js</strong>,{" "}
+                <strong className="text-gray-900 dark:text-white font-semibold">Next.js</strong>, and{" "}
+                <strong className="text-gray-900 dark:text-white font-semibold">TypeScript</strong> with a passion for building modern, responsive, and accessible web applications. Experienced in developing real-world projects across real estate, e-commerce, SaaS dashboards, logistics, healthcare, and car rental platforms. I enjoy transforming Figma designs into reusable components while delivering scalable, high-performance user experiences.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -53,6 +54,9 @@ export function AboutSection() {
 
           {/* Right: Highlights Grid */}
           <FadeIn direction="left" delay={0.15}>
+            <div className="mb-6">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white">What I Focus On</h3>
+            </div>
             <div className="grid grid-cols-2 gap-4">
               {highlights.map(({ icon: Icon, label, desc }) => (
                 <motion.div

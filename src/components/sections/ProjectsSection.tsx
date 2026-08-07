@@ -15,6 +15,50 @@ function GithubIcon({ className }: { className?: string }) {
 
 const projects = [
   {
+    id: "project-taskflow-dashboard",
+    title: "SaaS Admin Dashboard",
+    category: "Dashboard",
+    subtitle: "Admin Dashboard & Analytics",
+    image: "/images/project_taskflow_dashboard.png",
+    description:
+      "Modern SaaS dashboard featuring analytics, charts, user management, authentication-ready architecture, responsive tables, dark mode, and scalable UI components.",
+    techs: ["Next.js", "React.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://d-saa-s-admin-dashboard-dlhl.vercel.app",
+    githubUrl: "https://github.com/Dalinalkuwatli1",
+    featured: true,
+    gradient: "from-indigo-500/20 to-blue-500/10",
+    accentColor: "#4f46e5",
+    tag: "Frontend",
+    caseStudy: {
+      overview: "A professional, production-grade enterprise SaaS admin dashboard featuring sophisticated UI components, comprehensive data visualization, and advanced interactive features.",
+      problem: "Enterprise dashboards often struggle with complex state management, unintuitive navigation for deep hierarchical data, and inconsistent theme rendering.",
+      solution: "Integrated a Command Palette for quick actions, global breadcrumbs for contextual navigation, and ensured high-performance standards through comprehensive loading skeletons.",
+      challenges: "Implementing a persistent theme, handling complex interactive filtering and export capabilities for Activity Logs while keeping the UI responsive.",
+    }
+  },
+  {
+    id: "project-dalin-store",
+    title: "Dalin Store",
+    category: "E-commerce",
+    subtitle: "Fashion E-commerce Platform",
+    image: "/images/project_dalin_store.png",
+    description:
+      "Modern fashion e-commerce platform featuring product catalogs, category filtering, product details, shopping cart, responsive layouts, and a premium shopping experience.",
+    techs: ["Next.js", "React.js", "TypeScript", "Tailwind CSS"],
+    liveUrl: "https://dalin1-store.vercel.app",
+    githubUrl: "https://github.com/Dalinalkuwatli1",
+    featured: true,
+    gradient: "from-amber-500/20 to-orange-500/10",
+    accentColor: "#d97706",
+    tag: "Frontend",
+    caseStudy: {
+      overview: "A premium, editorial-grade e-commerce platform for fashion, focusing on a clean, clutter-free shopping experience with high-end luxury branding.",
+      problem: "Many fashion platforms suffer from cluttered UIs, inconsistent imagery, and poor hierarchical structure, leading to a suboptimal shopping experience.",
+      solution: "Streamlined the UI by removing unnecessary sections, refined the product catalog, and implemented a structural consistency for a professional, editorial look.",
+      challenges: "Maintaining a luxury aesthetic while ensuring fast loading times for high-quality product images and maintaining responsive design across all devices.",
+    }
+  },
+  {
     id: "project-dreamhomes",
     title: "DreamHomes",
     category: "Real Estate",
@@ -116,46 +160,55 @@ function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
     <motion.article
       variants={staggerItem}
       id={project.id}
-      whileHover={{ y: -6 }}
+      whileHover={{ y: -8 }}
       transition={{ duration: 0.25 }}
-      className="group relative flex flex-col rounded-2xl bg-white dark:bg-white/3 border border-gray-100 dark:border-white/8 overflow-hidden hover:border-gray-200 dark:hover:border-white/12 hover:shadow-xl hover:shadow-black/5 dark:hover:shadow-black/20 transition-all duration-300"
+      className="group relative flex flex-col rounded-2xl bg-white dark:bg-[#141414] border border-gray-100 dark:border-white/8 overflow-visible hover:border-gray-200 dark:hover:border-white/16 transition-all duration-300"
+      style={{ boxShadow: "0 4px 24px 0 rgba(0,0,0,0.07)" }}
     >
-      {/* Project Image Header */}
-      <div className="relative aspect-video overflow-hidden border-b border-gray-100 dark:border-white/6 bg-gray-50 dark:bg-[#121212]">
-        <img
-          src={project.image}
-          alt={`${project.title} Preview`}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-          <button
-            onClick={() => onOpenCaseStudy(project)}
-            className="px-4 py-2 bg-white text-gray-900 text-xs font-semibold rounded-lg shadow-md hover:bg-gray-100 transition-all"
-          >
-            Read Case Study
-          </button>
+      {/* Browser Mockup — overlaps top of card */}
+      <div
+        className="relative mx-4 -mt-5 z-10 rounded-xl overflow-hidden transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        style={{
+          boxShadow: "0 8px 40px 0 rgba(0,0,0,0.28), 0 1px 3px 0 rgba(0,0,0,0.12)",
+        }}
+      >
+        {/* Browser chrome bar */}
+        <div className="flex items-center gap-1.5 px-3 h-8 bg-[#1e1e1e] border-b border-white/8 shrink-0">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f57]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#febc2e]" />
+          <span className="w-2.5 h-2.5 rounded-full bg-[#28c840]" />
+          <div className="ml-3 flex-1 h-4 rounded bg-white/10 flex items-center px-2">
+            <span className="text-[9px] text-white/40 truncate">{project.liveUrl.replace("https://", "")}</span>
+          </div>
+        </div>
+        {/* Screenshot */}
+        <div className="overflow-hidden bg-[#111]" style={{ height: "200px" }}>
+          <img
+            src={project.image}
+            alt={`${project.title} Preview`}
+            className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
+            style={{ objectFit: "cover", objectPosition: "top" }}
+          />
         </div>
       </div>
 
-      {/* Card body */}
-      <div className="flex flex-col flex-1 p-6">
-        <div className="flex items-center justify-between mb-3">
+      {/* Card body — 40% */}
+      <div className="flex flex-col flex-1 px-5 pt-5 pb-5">
+        {/* Tag + Links */}
+        <div className="flex items-center justify-between mb-2.5">
           <span
-            className="inline-block px-2.5 py-0.5 text-xs font-medium rounded-full"
-            style={{
-              background: `${project.accentColor}18`,
-              color: project.accentColor,
-            }}
+            className="inline-block px-2.5 py-0.5 text-[10px] font-semibold rounded-full tracking-wide"
+            style={{ background: `${project.accentColor}18`, color: project.accentColor }}
           >
             {project.tag}
           </span>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`GitHub repository for ${project.title}`}
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-950 dark:hover:text-white bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200"
+              aria-label={`GitHub for ${project.title}`}
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-900 dark:hover:text-white bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200"
             >
               <GithubIcon className="w-3.5 h-3.5" />
             </a>
@@ -164,24 +217,32 @@ function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Live demo for ${project.title}`}
-              className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-950 dark:hover:text-white bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200"
+              className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-900 dark:hover:text-white bg-gray-50 dark:bg-white/5 hover:bg-gray-100 dark:hover:bg-white/10 transition-all duration-200"
             >
               <ExternalLink className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
 
-        <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
+        <h3 className="text-base font-bold text-gray-900 dark:text-white mb-0.5 leading-snug">
           {project.title}
         </h3>
-        <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">{project.subtitle}</p>
+        <p className="text-[11px] text-gray-400 mb-2">{project.subtitle}</p>
 
-        <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-5 flex-1">
+        <p
+          className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed mb-3"
+          style={{
+            display: "-webkit-box",
+            WebkitLineClamp: 3,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+          }}
+        >
           {project.description}
         </p>
 
-        {/* Tech stack tags */}
-        <div className="flex flex-wrap gap-1.5 mb-5">
+        {/* Tech stack */}
+        <div className="flex flex-wrap gap-1.5 mb-4">
           {project.techs.map((tech) => (
             <span
               key={tech}
@@ -193,14 +254,15 @@ function ProjectCard({ project, onOpenCaseStudy }: ProjectCardProps) {
         </div>
 
         {/* CTA */}
-        <button
-          onClick={() => onOpenCaseStudy(project)}
-          className="inline-flex items-center gap-1.5 text-sm font-medium transition-all duration-200 group/link text-left"
-          style={{ color: project.accentColor }}
-        >
-          View Case Study
-          <ArrowRight className="w-3.5 h-3.5 group-hover/link:translate-x-1 transition-transform duration-200" />
-        </button>
+        <div className="mt-auto pt-4 border-t border-gray-100 dark:border-white/8 flex items-center justify-between">
+          <button
+            onClick={() => onOpenCaseStudy(project)}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors group/btn"
+          >
+            Case Study
+            <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
+          </button>
+        </div>
       </div>
     </motion.article>
   );
@@ -268,7 +330,7 @@ export function ProjectsSection() {
         <AnimatePresence mode="wait">
           <StaggerContainer
             key={activeFilter}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-7"
             staggerDelay={0.08}
           >
             {filtered.map((project) => (

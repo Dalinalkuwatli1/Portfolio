@@ -102,9 +102,13 @@ export function ContactSection() {
           <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">
             Let&apos;s work together
           </h2>
-          <p className="max-w-xl mx-auto text-gray-500 dark:text-gray-400 text-base">
+          <p className="max-w-xl mx-auto text-gray-500 dark:text-gray-400 text-base mb-4">
             Have a project in mind or just want to say hello? Reach out through any of the channels below.
           </p>
+          <div className="inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-full bg-green-50 dark:bg-green-950/30 text-xs font-medium text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800/50">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+            Usually replies within 24 hours
+          </div>
         </FadeIn>
 
         {/* Contact Cards Grid */}

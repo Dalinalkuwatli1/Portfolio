@@ -24,6 +24,7 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 80px;
+    font-size: 17px; /* Scaled up from 16px base to increase overall font and layout size slightly */
   }
 
   body {

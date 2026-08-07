@@ -12,12 +12,22 @@ const skillGroups = [
   {
     label: "Frameworks & Libraries",
     id: "cat-frameworks",
-    skills: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap"],
+    skills: ["React.js", "Next.js", "Tailwind CSS", "Bootstrap", "Framer Motion"],
   },
   {
-    label: "Tools & Integrations",
+    label: "State & Forms",
+    id: "cat-state",
+    skills: ["Zustand", "Redux Toolkit", "React Hook Form", "Zod", "TanStack Query"],
+  },
+  {
+    label: "Tools & Platforms",
     id: "cat-tools",
-    skills: ["REST APIs", "Git", "GitHub", "Figma", "Postman"],
+    skills: ["Git", "GitHub", "Postman", "Figma", "Vercel", "Render"],
+  },
+  {
+    label: "APIs & Backend",
+    id: "cat-backend",
+    skills: ["REST APIs", "Prisma", "Express.js", "Supabase", "Axios"],
   },
   {
     label: "Best Practices",
@@ -47,7 +57,7 @@ export function SkillsSection() {
           </p>
         </FadeIn>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
           {skillGroups.map((group, groupIdx) => (
             <FadeIn key={group.id} delay={groupIdx * 0.08}>
               <div
