@@ -1,5 +1,6 @@
 #  Dalin Alkuwatli | Frontend Developer Portfolio
-![Uploading Screenshot 2026-08-06 230947.png…]()
+<img width="2554" height="1245" alt="Screenshot 2026-08-06 230947" src="https://github.com/user-attachments/assets/a90d5bc2-c308-423d-adc3-37aa6fef760f" />
+
 
 
 A modern, responsive portfolio website showcasing my skills, projects, and experience as a Frontend Developer. Built with the latest web technologies and designed with a clean, user-friendly interface.
@@ -65,4 +66,5 @@ types/
 <img width="2559" height="1220" alt="Screenshot 2026-08-06 231024" src="https://github.com/user-attachments/assets/935f8991-d74b-410e-a8f8-ec6aa600f1db" />
 
 ### Contact
-![Uploading Screenshot 2026-08-06 231105.png…]()
+<img width="2559" height="1226" alt="Screenshot 2026-08-06 231105" src="https://github.com/user-attachments/assets/c6d42a4b-43d2-4129-a4d7-208b34e3679e" />
+
