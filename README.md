@@ -66,6 +66,7 @@ types/
 
 
 ### Contact
-<img width="2559" height="1229" alt="Screenshot 2026-08-07 142554" src="https://github.com/user-attachments/assets/0ca21b86-250d-4527-98b3-94ceb1a84221" />
+
+<img width="2538" height="1202" alt="Screenshot 2026-08-07 142154" src="https://github.com/user-attachments/assets/af57ee53-81a2-41c3-bbbe-5130e0b77170" />
 
 
