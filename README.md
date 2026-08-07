@@ -1,13 +1,11 @@
 #  Dalin Alkuwatli | Frontend Developer Portfolio
-<img width="2554" height="1245" alt="Screenshot 2026-08-06 230947" src="https://github.com/user-attachments/assets/a90d5bc2-c308-423d-adc3-37aa6fef760f" />
 
+<img width="2559" height="1229" alt="Screenshot 2026-08-07 142554" src="https://github.com/user-attachments/assets/be00f6dd-2709-4d68-9f19-79324f666ea0" />
 
 
 A modern, responsive portfolio website showcasing my skills, projects, and experience as a Frontend Developer. Built with the latest web technologies and designed with a clean, user-friendly interface.
 
-# Dalin Portfolio
 
-![Portfolio Screenshot](./public/portfolio-preview.png)
 
 ##  Live Demo
 https://your-portfolio.vercel.app
@@ -56,15 +54,19 @@ types/
 ##  Screenshots
 
 ### Home
-<img width="2554" height="1245" alt="Screenshot 2026-08-06 230947" src="https://github.com/user-attachments/assets/8981fd99-686d-4d99-8956-28f738bd158c" />
+<img width="2559" height="1229" alt="Screenshot 2026-08-07 142554" src="https://github.com/user-attachments/assets/0ca21b86-250d-4527-98b3-94ceb1a84221" />
 
 ### About
-<img width="2555" height="1243" alt="Screenshot 2026-08-06 230954" src="https://github.com/user-attachments/assets/34b1b502-49ee-429c-930c-d38f8c8e6d1d" />
+
+<img width="2537" height="1040" alt="Screenshot 2026-08-07 133457" src="https://github.com/user-attachments/assets/90cd633d-59a0-42c5-a57a-47489615b268" />
 
 ### Projects
 
-<img width="2559" height="1220" alt="Screenshot 2026-08-06 231024" src="https://github.com/user-attachments/assets/935f8991-d74b-410e-a8f8-ec6aa600f1db" />
+<img width="2555" height="1232" alt="Screenshot 2026-08-07 142253" src="https://github.com/user-attachments/assets/911238d2-6882-4ce5-b25f-3c32f8743463" />
+
+
 
 ### Contact
-<img width="2559" height="1226" alt="Screenshot 2026-08-06 231105" src="https://github.com/user-attachments/assets/c6d42a4b-43d2-4129-a4d7-208b34e3679e" />
+<img width="2559" height="1229" alt="Screenshot 2026-08-07 142554" src="https://github.com/user-attachments/assets/0ca21b86-250d-4527-98b3-94ceb1a84221" />
+
 
