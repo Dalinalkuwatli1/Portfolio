@@ -1,108 +1,68 @@
-# 💼 Dalin Alkuwatli | Frontend Developer Portfolio
-<img width="2559" height="1227" alt="Screenshot 2026-07-24 204113" src="https://github.com/user-attachments/assets/3358c6a2-7bac-45e4-80c5-f608021697af" />
+#  Dalin Alkuwatli | Frontend Developer Portfolio
+![Uploading Screenshot 2026-08-06 230947.png…]()
+
 
 A modern, responsive portfolio website showcasing my skills, projects, and experience as a Frontend Developer. Built with the latest web technologies and designed with a clean, user-friendly interface.
 
-## 🌐 Live Demo
+# Dalin Portfolio
 
-https://portfolio-one-blue-76.vercel.app
+![Portfolio Screenshot](./public/portfolio-preview.png)
 
----
-
-## ✨ Features
-
-- 👩‍💻 About Me section
-- 🚀 Featured Projects
-- 🛠 Technical Skills
-- 📱 Fully Responsive Design
-- 🌙 Dark Mode
-- 📬 Contact Section
-- ⚡ Fast Performance
-- 🎨 Modern UI/UX
+##  Live Demo
+https://your-portfolio.vercel.app
 
 ---
 
-## 🛠 Tech Stack
+##  Features
+
+- Responsive Design
+- Dark / Light Mode
+- Command Palette (Ctrl + K)
+- Case Study Modals
+- GitHub Contributions
+- Lighthouse Optimized
+- SEO Optimized
+- Smooth Animations
+- Contact Section
+- Download CV
+
+---
+
+##  Tech Stack
 
 - Next.js
 - React
 - TypeScript
 - Tailwind CSS
 - Framer Motion
-- Lucide React
 - Vercel
 
 ---
 
-## 📂 Featured Projects
-
-- 🏠 DreamHomes – Real Estate Platform
-- 📊 SaaS Admin Dashboard
-- 🚗 Car Rental Website
-- 🌐 Personal Portfolio
-
----
-
-## 📦 Installation
-
-Clone the repository:
-
-```bash
-git clone https://github.com/DalinAlkuwatli/portfolio.git
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Run the development server:
-
-```bash
-npm run dev
-```
-
-Open:
-
-```
-http://localhost:3000
-```
-
----
-
-## 📁 Project Structure
+## Architecture
 
 ```
 app/
 components/
-public/
-styles/
-lib/
 hooks/
+lib/
+public/
+types/
 ```
 
 ---
 
-## 🌍 Deployment
+##  Screenshots
 
-Deployed on **Vercel**
+### Home
+<img width="2554" height="1245" alt="Screenshot 2026-08-06 230947" src="https://github.com/user-attachments/assets/8981fd99-686d-4d99-8956-28f738bd158c" />
 
-Live Demo:
+### About
+<img width="2555" height="1243" alt="Screenshot 2026-08-06 230954" src="https://github.com/user-attachments/assets/34b1b502-49ee-429c-930c-d38f8c8e6d1d" />
 
-https://portfolio-one-blue-76.vercel.app
+### Projects
 
----
+<img width="2559" height="1220" alt="Screenshot 2026-08-06 231024" src="https://github.com/user-attachments/assets/935f8991-d74b-410e-a8f8-ec6aa600f1db" />
 
-## 📬 Contact
-
-**Dalin Alkuwatli**
-
-- GitHub: https://github.com/DalinAlkuwatli
-- LinkedIn: www.linkedin.com/in/dalin-alkuwatli-5bbb2526a
-
-- Email: dalinalkuwatli09@gmail.com
-
----
-
-⭐ Feel free to explore the project and leave a star if you like it!
+### Contact
+![Uploading Screenshot 2026-08-06 231105.png…]()
